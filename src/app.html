@@ -292,6 +292,101 @@ button.cal-cell:hover{background:var(--brand-weak);color:var(--brand-ink)}
 .empty{text-align:center;color:var(--muted);padding:56px 10px}
 .empty .big{font-size:40px;display:block;margin-bottom:10px;opacity:.65}
 
+/* ---------- 四级倒计时 / 每日一句 ---------- */
+.cet-card{display:flex;gap:16px;align-items:stretch;margin-bottom:16px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#3b5bdb 0%,#5b7cfa 100%);color:#fff;
+  border-radius:var(--radius);padding:17px 20px;box-shadow:0 10px 26px rgba(59,91,219,.22)}
+.cet-card::after{content:"";position:absolute;right:-40px;top:-46px;width:150px;height:150px;
+  background:rgba(255,255,255,.12);border-radius:50%}
+.cet-left{display:flex;flex-direction:column;justify-content:center;min-width:128px;position:relative;z-index:1}
+.cet-label{font-size:12.5px;opacity:.86;letter-spacing:.01em}
+.cet-days{display:flex;align-items:baseline;gap:5px;margin:1px 0}
+.cet-days b{font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cet-days span{font-size:13.5px;opacity:.9}
+.cet-date{font-size:12px;opacity:.82}
+.cet-mid{width:1px;background:rgba(255,255,255,.26);margin:2px 0;flex:0 0 auto}
+.cet-right{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;position:relative;z-index:1}
+.cet-quote-lab{font-size:11.5px;opacity:.8;letter-spacing:.06em}
+.cet-quote{font-family:Georgia,"Times New Roman",serif;font-size:14.5px;font-weight:600;
+  line-height:1.45;font-style:italic}
+.cet-quote-cn{margin-top:3px;font-size:12px;line-height:1.55;opacity:.86}
+.cet-right{cursor:pointer}
+@media(max-width:640px){
+  .cet-card{padding:13px 15px;gap:11px;border-radius:14px}
+  .cet-left{min-width:88px}
+  .cet-days b{font-size:31px}
+  .cet-quote{font-size:13px}
+  .cet-quote-cn{font-size:11.5px}
+  .cet-mid{margin:0}
+}
+
+/* ---------- 解析（逐条拆解 + 记忆线） ---------- */
+.explain{margin-top:13px;padding:12px 13px;border-radius:12px;text-align:left;
+  background:rgba(255,255,255,.8);border:1px solid rgba(20,30,60,.07);color:var(--ink)}
+.explain-h{display:flex;align-items:baseline;gap:7px;font-weight:700;font-size:15px;margin-bottom:8px;color:var(--ink)}
+.explain-h .sub{font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.explain-lead{margin:0 0 11px;font-size:13.8px;line-height:1.68;color:#3a4560}
+.ex-list{display:flex;flex-direction:column;gap:11px}
+.ex-item{border-left:3px solid #e3e8f5;padding:1px 0 1px 11px}
+.ex-item.hit{border-left-color:var(--brand)}
+.ex-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ex-h .no{flex:0 0 19px;height:19px;border-radius:50%;background:var(--brand-weak);color:var(--brand-ink);
+  font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.ex-item.hit .ex-h .no{background:var(--brand);color:#fff}
+.ex-h .w{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.5}
+.ex-h .w .pos{font-style:normal;color:var(--muted);font-weight:600;font-size:12.5px;margin-right:3px}
+.ex-h .w .sep{color:#c3cadd;margin:0 4px;font-weight:400}
+.ex-h .kind{font-size:11px;color:var(--muted);background:#f1f4fa;border-radius:99px;padding:1px 7px;white-space:nowrap}
+.ex-n{margin:5px 0 0;padding-left:15px;display:flex;flex-direction:column;gap:4px}
+.ex-n li{font-size:13.3px;line-height:1.65;color:#4a5570}
+.ex-n li::marker{color:#c3cadd;font-size:11px}
+.ex-n b{color:var(--ink);font-weight:700}
+.ex-chain{margin-top:13px;padding:9px 11px;background:var(--brand-weak);border-radius:10px;
+  font-size:13px;line-height:1.85;color:var(--brand-ink)}
+.ex-chain .lb{display:inline-block;font-weight:700;margin-right:8px;background:#fff;border-radius:6px;
+  padding:0 6px;font-size:11.5px}
+.ex-chain .arrow{color:#9aa6c8;margin:0 5px}
+.ex-tip{margin:10px 0 0;font-size:13.2px;line-height:1.7;color:#3a4560}
+/* 手写串联版 */
+.ex-core{margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:13.8px;line-height:1.72;
+  color:#2b3550;background:linear-gradient(135deg,#eef2ff,#f8faff);border:1px solid #e3e9fb}
+.ex-core b{color:var(--brand-ink)}
+.ex-flow{display:flex;flex-direction:column}
+.ex-step{padding:5px 0}
+.ex-link{display:flex;gap:7px;margin:7px 0 7px 4px;padding:7px 10px;border-radius:0 9px 9px 0;
+  border-left:2px dashed #b9c7f2;background:#fbfcff;font-size:13px;line-height:1.65;color:#4f6089}
+.ex-link .ar{flex:0 0 auto;font-weight:700;color:var(--brand);font-size:12px;padding-top:1px}
+.ex-link b{color:#1f2f60}
+.ex-why b{color:var(--ink)}
+.ex-core b{color:var(--brand-ink)}
+.ex-why{margin:5px 0 0 27px;font-size:13.2px;line-height:1.68;color:#4a5570}
+.feedback .pos{font-style:normal;color:inherit;opacity:.72;margin-right:3px}
+.nb-ai{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* ---------- 生词本义项列表 ---------- */
+.nb-senses{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+.nb-senses .row{display:flex;gap:7px;font-size:13.5px;line-height:1.52;color:#3a4560;align-items:flex-start}
+.nb-senses .no{flex:0 0 15px;color:#a3abbe;font-weight:700;font-size:11.5px;margin-top:2px}
+.nb-senses .p{color:var(--muted);font-weight:600;margin-right:3px;font-size:12.5px}
+
+/* ---------- 自适应：单词与字母格一行放完 ---------- */
+.word-head .big{white-space:nowrap;transition:font-size .1s}
+.slots{flex-wrap:nowrap;overflow:hidden}
+.slot{flex:0 0 auto}
+.daychip .dt{font-weight:600;font-size:11.5px;opacity:.72;margin-left:4px}
+.daychip.on .dt{opacity:.85}
+.daychip b{margin-left:7px;background:rgba(59,91,219,.10);color:var(--brand-ink);
+  border-radius:99px;padding:1px 7px;font-size:11.5px}
+.daychip.on b{background:rgba(255,255,255,.22);color:#fff}
+.opt .sep,.feedback .sep{color:#b9c0d0;margin:0 4px;font-weight:400}
+@media(max-width:640px){
+  .daybar{flex-wrap:wrap;overflow:visible;gap:7px;padding-bottom:2px}
+  .daychip{padding:7px 11px;font-size:12.5px}
+  .daychip .dt{font-size:10.5px;margin-left:3px}
+  .daychip b{margin-left:6px}
+  .cal-btn{margin-left:0}
+}
+
 /* ---------- toast / modal ---------- */
 #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:#1c2540;color:#fff;
   padding:11px 18px;border-radius:11px;font-size:14.5px;opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:88vw}
@@ -324,16 +419,88 @@ button.cal-cell:hover{background:var(--brand-weak);color:var(--brand-ink)}
    ============================================================ */
 const VOCAB_RAW = __VOCAB_DATA__;
 
+/* 数据形状：[单词, 英式/美式变体, [义项...]]，义项里带词性 */
 const VOCAB = VOCAB_RAW.map(function (r, i) {
   return {
     id: i,
-    word: r.w,
-    short: r.s,
-    groups: (r.g || []).map(function (x) {
-      return { pos: x.p || '', text: x.t, kind: x.k || 'core', concept: x.c || '' };
-    })
+    word: r[0],
+    variant: r[1] || '',
+    senses: (r[2] || []).filter(function (s) { return s; })
   };
 });
+
+/* 手写的「核心逻辑 + 义项串联」解析（来源 tools/logic.json） */
+const LOGIC = __LOGIC_DATA__ || {};
+
+/* 从「解析包」导入的解析，存在浏览器里，优先级高于内置的手写解析 */
+const EXTRA_KEY = 'cet4-logic-extra';
+function extraLogic() {
+  try { return JSON.parse(localStorage.getItem(EXTRA_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+function saveExtra(m) {
+  try { localStorage.setItem(EXTRA_KEY, JSON.stringify(m)); return true; } catch (e) { return false; }
+}
+
+/* 把「n. 锁 v. 锁住，锁定」拆成 [{p:'n.',t:'锁'},{p:'v.',t:'锁住，锁定'}] */
+const POS_SPLIT = /(?:^|\s)(?=(?:n|v|adj|adv|prep|conj|pron|num|art|int|aux)\.\s)/;
+const POS_HEAD = /^(n|v|adj|adv|prep|conj|pron|num|art|int|aux)\.\s*([\s\S]*)$/;
+function senseParts(s) {
+  const out = [];
+  String(s || '').replace(/\s+/g, ' ').trim().split(POS_SPLIT).forEach(function (seg) {
+    seg = seg.trim();
+    if (!seg) return;
+    const m = seg.match(POS_HEAD);
+    if (m) out.push({ p: m[1] + '.', t: m[2].trim() });
+    else out.push({ p: '', t: seg });
+  });
+  return out.length ? out : [{ p: '', t: String(s || '') }];
+}
+/* 只取中文（去掉词性），并去掉重复的被包含项，用于比对与默写题面 */
+function senseText(s) {
+  const toks = [];
+  senseParts(s).forEach(function (x) {
+    String(x.t).split('，').forEach(function (w) {
+      w = w.trim();
+      if (!w) return;
+      const bare = w.replace(/[的地]$/, '');
+      if (!bare) return;
+      if (toks.some(function (o) { return o.replace(/[的地]$/, '') === bare; })) return;
+      toks.push(w);
+    });
+  });
+  return toks.join('，');
+}
+/* 默写题面上显示的「简洁释义」：取前两个义项的中文 */
+function wordShort(w) {
+  const arr = w.senses || [];
+  const got = [];
+  for (let i = 0; i < arr.length && got.length < 2; i++) {
+    const t = senseText(arr[i]);
+    if (!t) continue;
+    got.push(t);
+    if (got.join('；').length >= 14) break;
+  }
+  const s = got.join('；') || '—';
+  return s.length > 34 ? s.slice(0, 34) + '…' : s;
+}
+/* 生词本/结果页：完整列出所有义项 */
+function sensesHtml(w) {
+  let h = '<div class="nb-senses">';
+  (w.senses || []).forEach(function (s, i) {
+    const parts = senseParts(s).map(function (x) {
+      return (x.p ? '<em class="p">' + esc(x.p) + '</em>' : '') + esc(x.t);
+    }).join(' ');
+    h += '<div class="row"><span class="no">' + (i + 1) + '</span><span class="b">' + parts + '</span></div>';
+  });
+  return h + '</div>';
+}
+/* 把一个义项的分段渲染成「n. 锁 · v. 锁住」 */
+function partsHtml(parts) {
+  const arr = (parts && parts.length) ? parts : [];
+  return arr.map(function (x) {
+    return (x.p ? '<em class="pos">' + esc(x.p) + '</em>' : '') + esc(x.t);
+  }).join('<span class="sep">·</span>');
+}
 
 /* ---------------- storage ---------------- */
 const STORE_KEY = 'cet4-vocab-v2';
@@ -453,7 +620,7 @@ function toast(msg, ms) {
 }
 
 /* ---------------- app state ---------------- */
-const APP = { screen: 'books', session: null, book: 'cet4', nbDay: null, calOpen: false, calY: 0, calM: 0 };
+const APP = { screen: 'books', session: null, book: 'cet4', nbDay: null, calOpen: false, calY: 0, calM: 0, quoteOff: 0 };
 
 /* ============================================================
    词书
@@ -563,6 +730,13 @@ const VARIANT_OF = {};
 SPELL_PAIRS.forEach(function (p) {
   (VARIANT_OF[p[0]] = VARIANT_OF[p[0]] || []).push(p[1]);
   (VARIANT_OF[p[1]] = VARIANT_OF[p[1]] || []).push(p[0]);
+});
+/* 词表里自带的拼写变体（表格「词汇」列括号里的写法）也认 */
+VOCAB.forEach(function (w) {
+  if (!w.variant) return;
+  const a = w.word.toLowerCase(), b = w.variant.toLowerCase();
+  (VARIANT_OF[a] = VARIANT_OF[a] || []).push(b);
+  (VARIANT_OF[b] = VARIANT_OF[b] || []).push(a);
 });
 
 /* 判分：词表拼写必须对；英式/美式的另一种拼写，
@@ -702,14 +876,12 @@ function dunnoMeaning() {
     id: id, result: 'dunno', chosen: [],
     correct: s.q.options.map(function (o, i) { return o.correct ? i : -1; }).filter(function (i) { return i >= 0; }),
     correctTexts: s.q.options.filter(function (o) { return o.correct; }).map(function (o) {
-      return (o.pos ? o.pos + ' ' : '') + o.text;
+      return senseText(o.text);
     })
   });
   saveState();
   render();
-  setTimeout(function () {
-    if (APP.screen === 'mean' && APP.session && APP.session.answered) advance();
-  }, 900);
+  // 点「不会」后停在本页，让用户看完正确答案和解析，自己点「下一题」再走
 }
 
 function useHint() {
@@ -764,67 +936,68 @@ function submitMeaning() {
 }
 
 /* ============================================================
-   词义检测：生成选项
-   规则：
-   - 正确项 1~2 个，取自该词的「核心/抽象」义项组
-   - 每个义项组内部的同义词已合并，不同组之间存在语义差异
-   - 干扰项来自其他单词，且不能与本词义项同义
+   近义词判定：干扰项不能和正确项意思撞车
    ============================================================ */
 const SYN_GROUPS = [
   ['关键', '要害', '要点', '核心', '重点'], ['答案', '解答', '答复', '回答'],
-  ['调子', '音调', '基调', '声调', '曲调', '调'], ['键', '琴键', '按键'],
-  ['目的', '目标', '意图', '企图'], ['方法', '办法', '方式', '手段', '途径'],
-  ['原因', '缘由', '起因'], ['结果', '后果', '成果'], ['问题', '难题', '疑问'],
-  ['机会', '时机', '机遇'], ['危险', '风险', '危难'], ['力量', '力气', '能量'],
+  ['调子', '音调', '基调', '声调', '曲调'], ['键', '琴键', '按键'], ['目的', '目标', '意图', '企图'],
+  ['方法', '办法', '方式', '手段', '途径'], ['原因', '缘由', '起因'], ['结果', '后果', '成果'],
+  ['问题', '难题', '疑问'], ['机会', '时机', '机遇'], ['危险', '风险'], ['力量', '力气', '能量'],
   ['速度', '速率'], ['数量', '数目'], ['质量', '品质', '质地'], ['价格', '价钱', '价位'],
-  ['工资', '薪水', '报酬', '薪金'], ['财产', '财富', '资产', '财物'],
-  ['法律', '法规', '法令'], ['规则', '规定', '规章', '准则'], ['习惯', '习俗', '惯例'],
-  ['疾病', '病症'], ['治疗', '医治', '诊治'], ['食物', '食品'], ['衣服', '服装', '衣物'],
-  ['房屋', '房子', '住宅', '住所'], ['道路', '马路', '街道', '路径'],
-  ['工具', '器具', '用具', '器械'], ['机器', '机械', '设备'], ['材料', '原料', '素材'],
-  ['天气', '气象', '气候'], ['时间', '时刻'], ['时期', '阶段', '时代'],
-  ['空间', '地方', '场所', '地点'], ['方向', '方位'], ['距离', '间隔', '路程'],
-  ['颜色', '色彩', '色调'], ['声音', '响声', '声响'], ['光线', '光芒', '亮光'],
-  ['气味', '味道', '气息'], ['感觉', '感受', '知觉'], ['情绪', '心情', '心绪'],
-  ['性格', '性情', '个性'], ['思想', '想法', '念头'], ['意见', '看法', '见解', '观点'],
-  ['计划', '方案', '打算'], ['责任', '职责', '义务'], ['权利', '权力'],
-  ['战争', '战斗', '交战'], ['胜利', '成功', '得胜'], ['失败', '败北', '挫败'],
-  ['荣誉', '光荣', '名誉'], ['健康', '健壮'], ['死亡', '去世', '亡故'],
-  ['生命', '寿命', '性命'], ['教育', '培养', '教导'], ['学习', '研习', '攻读'],
-  ['研究', '钻研', '探究'], ['工作', '劳动', '干活'], ['职业', '行业'],
-  ['旅行', '旅游', '游历'], ['比赛', '竞赛', '赛事'], ['消息', '信息', '讯息', '情报'],
-  ['秘密', '机密', '隐私'], ['真相', '实情', '事实'], ['希望', '期望', '愿望'],
-  ['担心', '忧虑', '担忧', '焦虑'], ['信心', '信念', '自信'], ['勇气', '胆量', '胆识'],
-  ['努力', '勤奋', '刻苦'], ['诚实', '老实', '真诚'], ['善良', '仁慈', '好心'],
-  ['残酷', '残忍', '冷酷'], ['严格', '严厉', '严峻'], ['温和', '温柔', '和蔼'],
-  ['礼貌', '礼节', '客气'], ['感激', '感谢', '致谢'], ['道歉', '赔罪', '致歉'],
-  ['原谅', '宽恕', '饶恕'], ['责备', '指责', '责怪', '斥责'], ['表扬', '称赞', '赞扬'],
-  ['建议', '提议', '倡议'], ['命令', '指令', '号令'], ['请求', '恳求', '要求'],
-  ['邀请', '约请', '邀约'], ['介绍', '引见', '推介'], ['解释', '说明', '阐明'],
-  ['证明', '证实', '论证'], ['比较', '对比', '对照'], ['区别', '差别', '差异', '不同'],
-  ['相同', '一样', '同样'], ['类似', '相似', '近似'], ['包括', '包含', '涵盖'],
-  ['组成', '构成', '组合'], ['分开', '分离', '分割'], ['连接', '连结', '联结'],
-  ['移动', '挪动', '搬动'], ['停止', '停下', '停住', '中止'], ['继续', '持续', '延续'],
-  ['改变', '变更', '更改', '变化'], ['保持', '维持', '保留'], ['保存', '贮存', '储存'],
-  ['收集', '搜集', '采集'], ['支付', '付款', '付账'], ['归还', '返还', '退还'],
-  ['购买', '采购'], ['出售', '销售'], ['浪费', '挥霍', '糟蹋'], ['准备', '预备', '筹备'],
-  ['安排', '布置', '筹划'], ['参加', '参与', '加入'], ['到达', '抵达', '来到'],
-  ['出发', '动身', '启程'], ['返回', '回来', '归返'], ['通过', '经过', '穿过'],
-  ['越过', '跨越', '翻越'], ['进入', '进去', '步入'], ['上升', '升高', '上涨'],
-  ['转动', '旋转'], ['推动', '推进', '促进'], ['放置', '摆放', '搁置'],
-  ['覆盖', '遮盖', '掩蔽'], ['打开', '开启', '敞开'], ['关闭', '关上', '闭合'],
-  ['混合', '混杂', '掺和'], ['寒冷', '酷寒'], ['炎热', '酷热'], ['温暖', '暖和'],
-  ['明亮', '光亮', '亮堂'], ['黑暗', '昏暗', '漆黑'], ['宽阔', '宽广'],
-  ['狭窄', '窄小', '狭隘'], ['富有', '富裕', '富足'], ['贫穷', '贫困', '穷困'],
-  ['强大', '强盛'], ['弱小', '虚弱', '薄弱'], ['繁忙', '忙碌'], ['空闲', '闲暇'],
-  ['清楚', '清晰', '明白'], ['模糊', '含糊', '朦胧'], ['准确', '精确', '正确'],
-  ['真实', '真正', '确实'], ['直接', '径直'], ['间接', '迂回'], ['主动', '自发', '自愿'],
-  ['被动', '被迫'], ['积极', '踊跃', '热心'], ['消极', '消沉', '颓废'],
-  ['正常', '平常', '通常'], ['异常', '反常'], ['普通', '一般', '平凡'],
-  ['特殊', '特别', '独特'], ['主要', '首要'], ['全部', '整个', '所有'],
-  ['部分', '局部', '片段'], ['许多', '很多', '大量'], ['足够', '充足', '充分'],
-  ['缺乏', '缺少', '匮乏'], ['立即', '马上', '顿时'], ['最终', '最后', '终于'],
-  ['现在', '如今', '当前'], ['将来', '未来', '以后'], ['过去', '昔日', '往昔']
+  ['工资', '薪水', '报酬', '薪金'], ['财产', '财富', '资产', '财物'], ['法律', '法规', '法令'],
+  ['规则', '规定', '规章', '准则'], ['习惯', '习俗', '惯例'], ['疾病', '病症'], ['治疗', '医治', '诊治'],
+  ['食物', '食品'], ['衣服', '服装', '衣物'], ['房屋', '房子', '住宅', '住所'], ['道路', '马路', '街道'],
+  ['工具', '器具', '用具', '器械'], ['机器', '机械'], ['材料', '原料', '素材'], ['天气', '气象', '气候'],
+  ['时间', '时刻'], ['时期', '阶段', '时代'], ['空间', '地方', '场所', '地点'], ['方向', '方位'],
+  ['距离', '间隔'], ['颜色', '色彩', '色调'], ['声音', '响声', '声响'], ['光线', '光芒', '亮光'],
+  ['气味', '味道', '气息'], ['感觉', '感受', '知觉'], ['情绪', '心情', '心绪'], ['性格', '性情', '个性'],
+  ['思想', '想法', '念头'], ['意见', '看法', '见解', '观点'], ['计划', '方案', '打算'], ['责任', '职责', '义务'],
+  ['权利', '权力'], ['战争', '战斗'], ['胜利', '成功', '得胜'], ['失败', '挫败'], ['荣誉', '光荣', '名誉'],
+  ['健康', '健壮'], ['死亡', '去世'], ['生命', '寿命', '性命'], ['教育', '培养', '教导'], ['学习', '研习'],
+  ['研究', '钻研', '探究'], ['工作', '劳动', '干活'], ['职业', '行业'], ['旅行', '旅游', '游历'],
+  ['比赛', '竞赛', '赛事'], ['消息', '信息', '讯息', '情报'], ['秘密', '机密', '隐私'], ['真相', '实情', '事实'],
+  ['希望', '期望', '愿望'], ['担心', '忧虑', '担忧', '焦虑'], ['信心', '信念', '自信'], ['勇气', '胆量'],
+  ['努力', '勤奋', '刻苦'], ['诚实', '老实', '真诚'], ['善良', '仁慈'], ['残酷', '残忍', '冷酷'],
+  ['严格', '严厉', '严峻'], ['温和', '温柔', '和蔼'], ['礼貌', '礼节'], ['感激', '感谢', '致谢'],
+  ['道歉', '赔罪', '致歉'], ['原谅', '宽恕', '饶恕'], ['责备', '指责', '责怪', '斥责'], ['表扬', '称赞', '赞扬'],
+  ['建议', '提议', '倡议'], ['命令', '指令'], ['请求', '恳求', '要求'], ['邀请', '约请'], ['介绍', '引见'],
+  ['解释', '说明', '阐明'], ['证明', '证实', '论证'], ['比较', '对比', '对照'], ['区别', '差别', '差异', '不同'],
+  ['相同', '一样', '同样'], ['类似', '相似', '近似'], ['包括', '包含', '涵盖'], ['组成', '构成', '组合'],
+  ['分开', '分离', '分割'], ['连接', '联结'], ['移动', '挪动', '搬动'], ['停止', '停下', '中止'],
+  ['继续', '持续', '延续'], ['改变', '变更', '更改', '变化'], ['保持', '维持', '保留'], ['保存', '贮存', '储存'],
+  ['收集', '搜集', '采集'], ['支付', '付款'], ['归还', '返还', '退还'], ['购买', '采购'], ['出售', '销售'],
+  ['浪费', '挥霍'], ['准备', '预备', '筹备'], ['安排', '布置', '筹划'], ['参加', '参与', '加入'],
+  ['到达', '抵达'], ['出发', '动身'], ['返回', '回来'], ['通过', '经过', '穿过'], ['进入', '进去'],
+  ['上升', '升高', '上涨'], ['转动', '旋转'], ['推动', '推进', '促进'], ['放置', '摆放', '搁置'],
+  ['覆盖', '遮盖'], ['打开', '开启'], ['关闭', '关上'], ['混合', '混杂'], ['寒冷', '酷寒'],
+  ['炎热', '酷热'], ['温暖', '暖和'], ['明亮', '光亮'], ['黑暗', '昏暗', '漆黑'], ['宽阔', '宽广'],
+  ['狭窄', '窄小'], ['富有', '富裕', '富足'], ['贫穷', '贫困'], ['强大', '强盛'], ['虚弱', '薄弱'],
+  ['繁忙', '忙碌'], ['空闲', '闲暇'], ['清楚', '清晰', '明白'], ['模糊', '含糊'], ['准确', '精确', '正确'],
+  ['真实', '真正', '确实'], ['直接', '径直'], ['主动', '自发', '自愿'], ['积极', '踊跃'], ['消极', '消沉'],
+  ['正常', '平常', '通常'], ['异常', '反常'], ['普通', '一般', '平凡'], ['特殊', '特别', '独特'],
+  ['主要', '首要'], ['全部', '整个', '所有'], ['部分', '局部'], ['许多', '很多', '大量'], ['足够', '充足', '充分'],
+  ['缺乏', '缺少', '匮乏'], ['立即', '马上', '顿时'], ['最终', '最后', '终于'], ['现在', '如今', '当前'],
+  ['将来', '未来'], ['过去', '昔日'], ['高兴', '愉快', '快乐', '开心'], ['悲伤', '难过', '伤心'],
+  ['生气', '愤怒', '恼火'], ['害怕', '恐惧', '惊恐'], ['惊讶', '吃惊', '诧异'], ['安静', '宁静', '寂静'],
+  ['吵闹', '喧闹'], ['美丽', '漂亮', '好看'], ['丑陋', '难看'], ['聪明', '机灵', '明智'], ['愚蠢', '笨'],
+  ['耐心', '耐性'], ['小心', '谨慎', '注意'], ['危险', '凶险'], ['安全', '安稳'], ['严重', '严峻'],
+  ['重要', '重大', '要紧'], ['巨大', '庞大', '宏大'], ['微小', '细小'], ['迅速', '快速', '快捷'],
+  ['缓慢', '迟缓'], ['简单', '容易', '简易'], ['困难', '艰难'], ['复杂', '繁杂'], ['干净', '清洁'],
+  ['肮脏', '污秽'], ['丰富', '丰盛'], ['贫乏', '匮乏'], ['明显', '显著'], ['普遍', '广泛'],
+  ['一切', '所有'], ['建立', '创立', '设立'], ['破坏', '损坏', '毁坏'], ['修理', '修补'], ['使用', '利用', '运用'],
+  ['选择', '挑选'], ['拒绝', '回绝'], ['接受', '接收'], ['允许', '准许', '同意'], ['禁止', '不准'],
+  ['鼓励', '激励'], ['威胁', '恐吓'], ['欺骗', '诈骗', '蒙骗'], ['抓住', '捉住', '逮住'], ['逃跑', '逃走'],
+  ['隐藏', '躲藏', '掩藏'], ['发现', '发觉'], ['记得', '记住'], ['忘记', '遗忘'], ['理解', '明白', '懂得'],
+  ['想象', '设想'], ['相信', '信任', '信赖'], ['怀疑', '猜疑'], ['决定', '决心', '决意'], ['坚持', '坚守'],
+  ['放弃', '舍弃'], ['完成', '完毕', '结束'], ['开始', '着手', '起步'], ['积累', '积聚', '累积'],
+  ['减少', '降低', '削减'], ['增加', '增添', '增多'], ['改善', '改进'], ['发展', '成长'],
+  ['保护', '保卫', '守护'], ['攻击', '袭击'], ['支持', '拥护'], ['反对', '抵制'], ['影响', '作用'],
+  ['表现', '显示', '体现'], ['负责', '担当'], ['承担', '负担'], ['忽略', '忽视'], ['重视', '注重'],
+  ['适应', '顺应'], ['适合', '合适', '适宜'], ['需要', '需求'], ['供应', '供给'], ['消耗', '耗费'],
+  ['节约', '节省'], ['珍惜', '珍视'], ['浪费', '糟蹋'], ['抱怨', '埋怨'], ['羡慕', '妒忌'],
+  ['庆祝', '庆贺'], ['纪念', '怀念'], ['问候', '致意'], ['拜访', '访问'], ['招待', '款待'],
+  ['运输', '运送'], ['赠送', '赠予'], ['继承', '承袭'], ['分配', '分派'], ['交换', '互换'],
+  ['代替', '替代'], ['避免', '防止'], ['预防', '防止'], ['恢复', '复原'], ['重复', '反复']
 ];
 const SYN = {};
 SYN_GROUPS.forEach(function (g) {
@@ -835,57 +1008,7 @@ function coreOf(text) {
   return String(text || '').replace(/[（(][^）)]*[）)]/g, '').replace(/\[[^\]]*\]/g, '').trim();
 }
 function senseKey(text) {
-  return coreOf(text).replace(/[\s，,、。；;]/g, '');
-}
-/* 同一概念族的义项（不能同时作为两个正确选项出现） */
-const RELATED = [
-  ['光', '日光', '阳光', '发光体', '发光', '明亮', '照亮', '亮'],
-  ['奔跑', '跑', '赛跑', '快跑'],
-  ['运转', '运行', '转动', '转'],
-  ['跳', '跃', '跃起', '跃出', '跳跃', '使跳跃'],
-  ['春天', '春季', '春'],
-  ['弹簧', '发条', '弹性', '弹力'],
-  ['海峡', '水道', '沟', '河道', '航道', '渠道'],
-  ['岸', '河岸', '堤岸', '浅滩'],
-  ['银行', '储库', '存款', '存入银行'],
-  ['钥匙', '锁', '锁上', '栓'],
-  ['关键', '要害', '要点', '重点', '核心'],
-  ['解答', '答案', '题解', '回答'],
-  ['调子', '音调', '基调', '声调', '曲调', '调'],
-  ['轻', '轻的', '轻地', '轻盈', '轻巧'],
-  ['浅', '浅的', '浅色'],
-  ['点燃', '点着', '生火', '起火'],
-  ['灯', '灯具', '电灯', '灯火', '灯光'],
-  ['引导', '开导', '疏导', '指引'],
-  ['频道', '信道', '电视台'],
-  ['路线', '途径', '路径', '线路'],
-  ['管理', '经营', '掌管', '治理', '运营'],
-  ['堆积', '积聚', '积累', '堆'],
-  ['倾斜', '转弯', '斜', '倾向'],
-  ['参赛', '参加', '比赛'],
-  ['趋向', '趋势', '倾向'],
-  ['泉', '泉水'],
-  ['根源', '来源', '起源', '起因'],
-  ['低劣', '卑鄙', '吝啬', '简陋', '惭愧', '卑劣'],
-  ['平均', '平均数', '中间', '中庸', '均值'],
-  ['普通', '平凡', '一般', '平常'],
-  ['意思', '意谓', '用意', '意义', '意味'],
-];
-const RELATED_SET = {};
-RELATED.forEach(function (g) {
-  g.forEach(function (a) { g.forEach(function (b) { if (a !== b) (RELATED_SET[a] = RELATED_SET[a] || {})[b] = 1; }); });
-});
-
-/* 「光」与「日光」「发光体」这类同一概念族的义项，不能同时作为两个正确选项 */
-function relatedTerm(a, b) {
-  const x = senseKey(a), y = senseKey(b);
-  if (!x || !y) return false;
-  if (x === y) return true;
-  if (RELATED_SET[x] && RELATED_SET[x][y]) return true;
-  if (RELATED_SET[y] && RELATED_SET[y][x]) return true;
-  // 限定长度后再做包含判断，避免「光」吞掉「星期」
-  if (x.length >= 2 && y.length >= 2 && (x.indexOf(y) === 0 || y.indexOf(x) === 0)) return true;
-  return false;
+  return coreOf(text).replace(/[\s，,、。；;·]/g, '');
 }
 function sameSense(a, b) {
   const x = senseKey(a), y = senseKey(b);
@@ -893,102 +1016,73 @@ function sameSense(a, b) {
   if (x === y) return true;
   if (SYN[x] && SYN[x][y]) return true;
   if (SYN[y] && SYN[y][x]) return true;
-  if (RELATED_SET[x] && RELATED_SET[x][y]) return true;
-  if (RELATED_SET[y] && RELATED_SET[y][x]) return true;
   if (x.length >= 2 && y.length >= 2 && (x.indexOf(y) >= 0 || y.indexOf(x) >= 0)) return true;
   return false;
 }
+/* 「关键」包含「关键点」这种同族扩展，不算第二个义项 */
+function isSubSense(a, b) {
+  const x = senseKey(a), y = senseKey(b);
+  return x.length >= 2 && y.length >= 2 && (x.indexOf(y) === 0 || y.indexOf(x) === 0);
+}
 
+/* ============================================================
+   词义检测：生成选项（完全按表格的义项来）
+   - 正确项 = 该词在表格里的义项，最多 4 个、最少 1 个
+   - 义项超过 4 个时，随机抽取 3~4 个作为本题的正确答案
+   - 干扰项来自其他单词，且意思不能与本词任何义项相同
+   - 选项总数 5
+   ============================================================ */
 function makeOptions(id) {
   const w = VOCAB[id];
-  const groups = (w.groups || []).filter(function (g) { return g.text; });
+  const all = (w.senses || []).filter(Boolean);
+  const n = all.length;
 
-  // 去掉专指义（带括注的冷门义项），优先用核心义
-  const pool = groups.filter(function (g) { return g.kind !== 'specific'; });
-  const usable = pool.length ? pool : groups;
+  let correctN;
+  if (n <= 4) correctN = Math.max(1, n);
+  else correctN = Math.random() < 0.55 ? 4 : 3;
+  const idxs = sample(all.map(function (_, i) { return i; }), Math.min(correctN, n));
+  idxs.sort(function (a, b) { return a - b; });
 
-  // 正确项：把「意思相同/非常相近」的义项合并进同一个选项，避免变成中文找同义词大赛
-  const pickedCorrect = [];
-  usable.forEach(function (g) {
-    let host = null;
-    for (let i = 0; i < pickedCorrect.length; i++) {
-      const p = pickedCorrect[i];
-      if ((p.concept && g.concept && p.concept === g.concept) ||
-          relatedTerm(p.text, g.text) || sameSense(p.text, g.text)) { host = p; break; }
-    }
-    if (host) {
-      // 合并到已有选项（去重）
-      const parts = host.text.split('，');
-      g.text.split('，').forEach(function (t) {
-        if (t && parts.indexOf(t) < 0) parts.push(t);
-      });
-      host.text = parts.join('，');
-      return;
-    }
-    if (pickedCorrect.length < 3) {
-      pickedCorrect.push({ pos: g.pos, text: g.text, kind: g.kind, concept: g.concept });
-    }
+  const correct = idxs.map(function (i) {
+    return { text: all[i], parts: senseParts(all[i]), correct: true, idx: i };
   });
-  let correct = pickedCorrect;
-  if (correct.length > 3) correct = correct.slice(0, 3);
-  if (!correct.length) correct = [{ pos: '', text: w.short, kind: 'core', concept: '' }];
 
-  // 选项总数固定 5：正确项之外用其他单词的释义填充
-  const need = Math.max(2, 5 - correct.length);
-  const mainPos = correct[0].pos || '';
-  const banned = correct.map(function (g) { return g.text; });
+  const banned = all.map(senseText);
+  const posSet = {};
+  correct.forEach(function (c) {
+    c.parts.forEach(function (p) { if (p.p) posSet[p.p] = 1; });
+  });
 
-  const samePos = [], otherPos = [];
+  const samePo = [], otherPo = [];
   for (let i = 0; i < VOCAB.length; i++) {
     if (i === id) continue;
     const v = VOCAB[i];
-    if (!v.groups || !v.groups.length) continue;
-    const g0 = v.groups.find(function (g) { return g.kind !== 'specific'; }) || v.groups[0];
-    if (!g0 || !g0.text) continue;
-    // 干扰项：只用一个义项；太碎的单字义项不拿来做干扰
-    if (g0.text.indexOf('，') >= 0) continue;
-    const t = g0.text.replace(/[的地]$/, '');
-    if (t.length < 2 || t.length > 8) continue;
+    const s0 = (v.senses || [])[0];
+    if (!s0) continue;
+    const t = senseText(s0);
+    if (!t || t.length < 2 || t.length > 8) continue;
+    if (t.indexOf('，') >= 0) continue;
     if (banned.some(function (b) { return sameSense(b, t); })) continue;
-    const bucket = (g0.pos === mainPos) ? samePos : otherPos;
-    bucket.push({ pos: g0.pos, text: g0.text, kind: g0.kind });
+    const parts = senseParts(s0);
+    const item = { text: t, parts: parts, correct: false };
+    (posSet[parts[0].p] ? samePo : otherPo).push(item);
   }
 
+  const need = Math.max(1, 5 - correct.length);
   const distract = [];
-  function takeFrom(arr, k) {
+  const take = function (arr, k) {
     const s = shuffle(arr);
     for (let i = 0; i < s.length && distract.length < k; i++) {
       const t = s[i];
-      if (distract.some(function (d) { return sameSense(d.text, t.text); })) continue;
+      if (distract.some(function (d) { return d.text === t.text; })) continue;
       if (banned.some(function (b) { return sameSense(b, t.text); })) continue;
       distract.push(t);
     }
-  }
-  takeFrom(samePos, need);
-  if (distract.length < need) takeFrom(otherPos, need - distract.length);
-  if (distract.length < need) {
-    // 兜底：放宽到任意词性，但仍要求是单一、完整的义项
-    const rest = [];
-    for (let i = 0; i < VOCAB.length; i++) {
-      if (i === id) continue;
-      const gs = VOCAB[i].groups || [];
-      const g0 = gs.find(function (g) { return g.kind !== 'specific'; }) || gs[0];
-      if (!g0 || !g0.text || g0.text.indexOf('，') >= 0) continue;
-      const t = g0.text.replace(/[的地]$/, '');
-      if (t.length < 2 || t.length > 8) continue;
-      if (banned.some(function (b) { return sameSense(b, t); })) continue;
-      rest.push({ pos: g0.pos, text: g0.text, kind: g0.kind });
-    }
-    takeFrom(rest, need);
-  }
+  };
+  take(samePo, need);
+  if (distract.length < need) take(otherPo, need - distract.length);
 
-  const options = correct.map(function (g) {
-    return { text: g.text, pos: g.pos, correct: true };
-  }).concat(distract.map(function (g) {
-    return { text: g.text, pos: g.pos, correct: false };
-  }));
-
-  return { options: shuffle(options) };
+  return { options: shuffle(correct.concat(distract)), correctIdx: idxs, allCount: n };
 }
 
 /* 「关键」包含「关键点」这种同族扩展，不算第二个义项 */
@@ -1062,6 +1156,94 @@ function notebookCount() {
   return n;
 }
 
+/* ============================================================
+   四级倒计时 + 每日一句
+   四级考试：每年 12 月 12 日（当天 00:00 起算），过了就跳下一年
+   ============================================================ */
+const EXAM_QUOTES = [
+  ['Rome was not built in a day.', '罗马不是一天建成的。', '英语谚语'],
+  ['Where there is a will, there is a way.', '有志者事竟成。', '英语谚语'],
+  ['A smooth sea never made a skilled sailor.', '平静的海面练不出好水手。', '英语谚语'],
+  ['Practice makes perfect.', '熟能生巧。', '英语谚语'],
+  ['Little strokes fell great oaks.', '一斧一斧砍下去，橡树也会倒。', '富兰克林《穷理查年鉴》'],
+  ['Lost time is never found again.', '失去的时间再也找不回来。', '富兰克林《穷理查年鉴》'],
+  ['Well done is better than well said.', '做得好，胜过说得好。', '富兰克林《穷理查年鉴》'],
+  ['Energy and persistence conquer all things.', '精力与坚持能征服一切。', '富兰克林'],
+  ['Genius is one percent inspiration and ninety-nine percent perspiration.', '天才是百分之一的灵感加百分之九十九的汗水。', '爱迪生'],
+  ['It is not in the stars to hold our destiny but in ourselves.', '决定命运的不是星辰，而是我们自己。', '莎士比亚《裘力斯·凯撒》'],
+  ['If winter comes, can spring be far behind?', '冬天来了，春天还会远吗？', '雪莱《西风颂》'],
+  ['To strive, to seek, to find, and not to yield.', '去奋斗，去探索，去发现，永不屈服。', '丁尼生《尤利西斯》'],
+  ['We are all in the gutter, but some of us are looking at the stars.', '我们都身在阴沟，但仍有人仰望星空。', '王尔德《温德米尔夫人的扇子》'],
+  ['Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.', '试过，败过，没关系。再试一次，再败一次，败得好一点。', '贝克特《向更糟处》'],
+  ['Life is like riding a bicycle. To keep your balance you must keep moving.', '生活就像骑自行车，想保持平衡就得一直往前。', '爱因斯坦致儿子信（1930）'],
+  ['If I have seen further, it is by standing on the shoulders of giants.', '如果说我看得更远，那是因为站在巨人的肩膀上。', '牛顿'],
+  ['What we know is a drop, what we don\'t know is an ocean.', '我们知道的是一滴水，不知道的是一片海。', '牛顿'],
+  ['Knowledge is power.', '知识就是力量。', '培根'],
+  ['Reading maketh a full man.', '读书使人充实。', '培根《论读书》'],
+  ['There is no royal road to learning.', '通往学问没有坦途。', '欧几里得（传）'],
+  ['You must do the things you think you cannot do.', '你必须去做那些你觉得自己做不到的事。', '埃莉诺·罗斯福'],
+  ['The future belongs to those who believe in the beauty of their dreams.', '未来属于那些相信梦想之美的人。', '埃莉诺·罗斯福'],
+  ['Nothing will work unless you do.', '除非你动手，否则什么都不会奏效。', '玛雅·安吉洛'],
+  ['You may encounter many defeats, but you must not be defeated.', '你也许会屡屡受挫，但不能被击垮。', '玛雅·安吉洛'],
+  ['Slow and steady wins the race.', '稳扎稳打者赢。', '伊索寓言《龟兔赛跑》'],
+  ['The journey of a thousand miles begins with a single step.', '千里之行，始于足下。', '老子《道德经》'],
+  ['Our greatest glory is not in never falling, but in rising every time we fall.', '最大的荣耀不在于从不跌倒，而在于每次跌倒后都能站起来。', '传为孔子语，英语世界常引'],
+  ['Stay hungry. Stay foolish.', '求知若饥，虚心若愚。', '乔布斯演讲，引《全球概览》'],
+  ['The only way to do great work is to love what you do.', '做出伟大工作的唯一办法，是热爱你做的事。', '乔布斯'],
+  ['Hope is the thing with feathers.', '希望是长着羽毛的东西。', '狄金森'],
+  ['Pain is inevitable. Suffering is optional.', '疼痛无法避免，痛苦却可以选择。', '村上春树《当我谈跑步时我谈些什么》'],
+  ['We are what we repeatedly do.', '我们反复做的事，决定了我们是什么样的人。', '威尔·杜兰特'],
+  ['Fortune favors the bold.', '幸运眷顾勇者。', '拉丁谚语'],
+  ['Fall seven times, stand up eight.', '跌倒七次，第八次也要站起来。', '日本谚语'],
+  ['If you want to go far, go together.', '想走得远，就一起走。', '非洲谚语'],
+  ['The best time to plant a tree was twenty years ago. The second best time is now.', '种树最好的时间是二十年前，其次是现在。', '谚语'],
+  ['Nothing is impossible to a willing heart.', '心之所愿，无事不成。', '英语谚语'],
+  ['Diligence is the mother of good luck.', '勤奋是好运之母。', '富兰克林']
+];
+
+function examInfo() {
+  const now = new Date();
+  let y = now.getFullYear();
+  let exam = new Date(y, 11, 12, 0, 0, 0);
+  if (now.getTime() >= new Date(y, 11, 12, 23, 59, 59).getTime()) {
+    y += 1;
+    exam = new Date(y, 11, 12, 0, 0, 0);
+  }
+  const ms = exam.getTime() - now.getTime();
+  const days = Math.max(0, Math.ceil(ms / 86400000));
+  const wk = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][exam.getDay()];
+  return { y: y, days: days, month: 12, day: 12, week: wk };
+}
+
+/* 今天的第几句：按日期取，点一下往后换一条 */
+function quoteOfToday() {
+  const key = dayKey(Date.now()).replace(/-/g, '');
+  const base = Number(key) % EXAM_QUOTES.length;
+  const off = APP.quoteOff || 0;
+  return EXAM_QUOTES[(base + off) % EXAM_QUOTES.length];
+}
+
+function cetCard() {
+  const info = examInfo();
+  const q = quoteOfToday();
+  let h = '<div class="cet-card">';
+  h += '<div class="cet-left">';
+  h += '<div class="cet-label">距 ' + info.y + ' 年四级考试</div>';
+  h += '<div class="cet-days">' + (info.days > 0
+    ? '<b>' + info.days + '</b><span>天</span>'
+    : '<b>就是今天</b>') + '</div>';
+  h += '<div class="cet-date">12 月 12 日 · ' + info.week + '</div>';
+  h += '</div>';
+  h += '<div class="cet-mid"></div>';
+  h += '<div class="cet-right" data-quote title="点一下换一句">';
+  h += '<div class="cet-quote-lab">今日一句 · 点一下换</div>';
+  h += '<div class="cet-quote">“' + esc(q[0]) + '”</div>';
+  h += '<div class="cet-quote-cn">' + esc(q[1]) + ' —— ' + esc(q[2]) + '</div>';
+  h += '</div>';
+  h += '</div>';
+  return h;
+}
+
 function viewHome() {
   const nb = notebookCount();
   const done = STATE.sessions.length;
@@ -1075,7 +1257,7 @@ function viewHome() {
   h += '<div class="title">' + esc(book.name) + '</div><div class="spacer"></div>';
   h += '<span class="book-chip">' + esc(book.sub) + '</span></div>';
 
-  h += '<div class="hero" style="padding-top:14px"><h1>' + esc(book.name) + '</h1><p>看中文写英文 · 看英文选释义 · 错词反复练</p></div>';
+  h += cetCard();
   h += '<div class="mode-grid">';
   h += '<button class="mode" data-start="dict"><span class="emoji">✍️</span><span class="name">默写检测</span><span class="desc">给出中文释义，写出英文单词<br>共 ' + (STATE.settings.size || 25) + ' 题</span><span class="stat">提示 · 不会 · 生词本</span></button>';
   h += '<button class="mode" data-start="mean"><span class="emoji">✅</span><span class="name">词义检测</span><span class="desc">给出英文单词，选出正确释义<br>共 ' + (STATE.settings.size || 25) + ' 题</span><span class="stat">多选 · 全对才算</span></button>';
@@ -1118,7 +1300,7 @@ function viewDict() {
 
   h += '<div class="card">';
   h += '<div class="prompt-label">中文释义</div>';
-  h += '<div class="prompt-cn">' + esc(w.short) + '</div>';
+  h += '<div class="prompt-cn">' + esc(wordShort(w)) + '</div>';
 
   h += '<div class="answer-row"><input class="answer-input' + (s.answered ? (s.records[s.records.length - 1].result === 'ok' ? ' ok' : ' err') : '') + '" ';
   h += 'id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="请输入英文单词…" ';
@@ -1151,12 +1333,12 @@ function viewDict() {
       h += '<div class="feedback show ok">✓ 回答正确' + (last.hinted ? '（本次用过提示，已记入生词本）' : '') + '</div>';
     } else if (last.result === 'dunno') {
       h += '<div class="feedback show skip"><div class="line"><span class="k">不会</span><span class="v">已放入生词本</span></div>';
-      h += '<div class="answer-reveal"><div class="word">' + esc(w.word) + '</div><div class="cn">' + esc(w.short) + '</div></div></div>';
+      h += '<div class="answer-reveal"><div class="word">' + esc(w.word) + '</div><div class="cn">' + esc(wordShort(w)) + '</div></div></div>';
     } else {
       h += '<div class="feedback show err">';
       h += '<div class="line"><span class="k">你的输入</span><span class="v you">' + (last.input ? esc(last.input) : '（空）') + '</span></div>';
       h += '<div class="line"><span class="k">正确答案</span><span class="v">' + esc(w.word) + '</span></div>';
-      h += '<div class="line"><span class="k">释义</span><span class="v" style="font-weight:500">' + esc(w.short) + '</span></div>';
+      h += '<div class="line"><span class="k">释义</span><span class="v" style="font-weight:500">' + esc(wordShort(w)) + '</span></div>';
       h += '<div class="line"><span class="k">生词本</span><span class="v" style="font-weight:500;color:#b3261e">已加入，累计错 ' + (statOf(id).d.w + statOf(id).m.w) + ' 次</span></div>';
       h += '</div>';
     }
@@ -1200,6 +1382,44 @@ function slotCountHtml(word, typed) {
   const n = String(typed || '').length;
   if (n > L) return '<span class="over">超出 ' + (n - L) + ' 个</span>';
   return '';
+}
+
+/* 手机端：按格子数自动缩放，保证一行放得下所有横线 */
+function fitSlots() {
+  const box = document.getElementById('slots');
+  if (!box) return;
+  const slots = box.querySelectorAll('.slot');
+  const n = slots.length;
+  if (!n) return;
+  const W = box.clientWidth || 320;
+  let gap = 9;
+  if (n > 9) gap = 6;
+  if (n > 13) gap = 4;
+  const slotW = Math.max(9, (W - gap * (n - 1)) / n);
+  const fs = Math.max(10, Math.min(31, slotW * 0.84));
+  box.style.gap = gap + 'px';
+  for (let i = 0; i < n; i++) {
+    const el = slots[i];
+    el.style.minWidth = slotW + 'px';
+    el.style.width = slotW + 'px';
+    el.style.fontSize = fs.toFixed(1) + 'px';
+    el.style.height = Math.max(24, Math.round(fs * 1.32)) + 'px';
+    el.style.borderBottomWidth = (fs > 22 ? 4 : 3) + 'px';
+  }
+}
+
+/* 词义题面的单词：自动缩小字号，保证一行显示完整 */
+function fitWord() {
+  const el = document.querySelector('.word-head .big');
+  if (!el) return;
+  const box = el.parentElement;
+  const max = (box && box.clientWidth) || 320;
+  let fs = 46;
+  el.style.fontSize = fs + 'px';
+  while (fs > 15 && el.scrollWidth > max) {
+    fs -= 1;
+    el.style.fontSize = fs + 'px';
+  }
 }
 
 /* 兼容旧调用（结果页/提示文案） */
@@ -1250,7 +1470,7 @@ function viewMean() {
     }
     h += '<button class="' + cls + '" data-opt="' + i + '"' + (s.answered ? ' disabled' : '') + '>';
     h += '<span class="box">' + (o.correct && s.answered ? '✓' : (s.selected[i] ? '✓' : '')) + '</span>';
-    h += '<span class="txt">' + (o.pos ? '<em class="pos">' + esc(o.pos) + '</em>' : '') + esc(o.text) + '</span></button>';
+    h += '<span class="txt">' + partsHtml(o.parts) + '</span></button>';
   });
   h += '</div>';
 
@@ -1266,24 +1486,377 @@ function viewMean() {
   if (s.answered) {
     const last = s.records[s.records.length - 1];
     const chosen = last.chosen || [];
+    const tested = last.correct || [];
+    const testedIdx = tested.map(function (i) { return q.options[i].idx; });
+    const ansHtml = tested.map(function (i) { return partsHtml(q.options[i].parts); }).join('<span class="sep">/</span>');
     if (last.result === 'ok') {
       h += '<div class="feedback show ok">✓ 回答正确，正在进入下一题…</div>';
     } else if (last.result === 'dunno') {
-      const correctIdx = last.correct || [];
-      h += '<div class="feedback show skip"><div class="line"><span class="k">不会</span><span class="v">已放入生词本</span></div>';
-      h += '<div class="line"><span class="k">正确答案</span><span class="v">' + correctIdx.map(function (i) { return (q.options[i].pos ? q.options[i].pos + ' ' : '') + esc(q.options[i].text); }).join(' / ') + '</span></div></div>';
+      h += '<div class="feedback show skip">';
+      h += '<div class="line"><span class="k">不会</span><span class="v">已放入生词本</span></div>';
+      h += '<div class="line"><span class="k">本题考点</span><span class="v">' + ansHtml + '</span></div>';
+      h += explainHtml(w, testedIdx);
+      h += '</div>';
     } else {
-      const correctIdx = last.correct || [];
-      const missing = correctIdx.filter(function (i) { return chosen.indexOf(i) < 0; });
-      const extra = chosen.filter(function (i) { return correctIdx.indexOf(i) < 0; });
+      const missing = tested.filter(function (i) { return chosen.indexOf(i) < 0; });
+      const extra = chosen.filter(function (i) { return tested.indexOf(i) < 0; });
       let msg = [];
       if (missing.length) msg.push('漏选 ' + missing.length + ' 项');
       if (extra.length) msg.push('错选 ' + extra.length + ' 项');
-      h += '<div class="feedback show err"><div class="line"><span class="k">结果</span><span class="v">✗ ' + msg.join('，') + '</span></div>';
-      h += '<div class="line"><span class="k">正确答案</span><span class="v">' + correctIdx.map(function (i) { return (q.options[i].pos ? q.options[i].pos + ' ' : '') + esc(q.options[i].text); }).join(' / ') + '</span></div>';
-      h += '<div class="line"><span class="k">生词本</span><span class="v" style="font-weight:500;color:#b3261e">已加入，累计错 ' + totalWrong(statOf(id)) + ' 次</span></div></div>';
+      h += '<div class="feedback show err">';
+      h += '<div class="line"><span class="k">结果</span><span class="v">✗ ' + msg.join('，') + '</span></div>';
+      h += '<div class="line"><span class="k">本题考点</span><span class="v">' + ansHtml + '</span></div>';
+      h += '<div class="line"><span class="k">生词本</span><span class="v" style="font-weight:500">已加入，累计错 ' + totalWrong(statOf(id)) + ' 次</span></div>';
+      h += explainHtml(w, testedIdx);
+      h += '</div>';
     }
   }
+  h += '</div>';
+  return h;
+}
+
+/* ============================================================
+   AI 提示：逐条拆开每个义项，再串成一条记忆线
+   ============================================================ */
+const ROMAN = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫'];
+const STOP_CH = '的了地得使被把让给对向为与和是在有个一这那也很就都而及或之其所以于';
+
+const AFFIX = [
+  ['un-', '不、相反'], ['re-', '再一次、往回'], ['pre-', '预先、在前'],
+  ['dis-', '否定、分开'], ['mis-', '错误地'], ['non-', '非、不'],
+  ['over-', '过度、在上'], ['under-', '不足、在下'], ['sub-', '在下、次级'], ['inter-', '在…之间'],
+  ['trans-', '穿过、转变'], ['anti-', '反对'], ['auto-', '自己'],
+  ['micro-', '微小'], ['multi-', '多'], ['semi-', '半'], ['tele-', '远'],
+  ['-tion', '名词后缀：…的行为或状态'], ['-sion', '名词后缀：…的行为或状态'],
+  ['-ment', '名词后缀：…的结果或过程'], ['-ness', '名词后缀：…的性质'],
+  ['-ity', '名词后缀：…的性质'], ['-ance', '名词后缀：…的状态'], ['-ence', '名词后缀：…的状态'],
+  ['-er', '名词后缀：做…的人或物'], ['-or', '名词后缀：做…的人或物'], ['-ist', '名词后缀：…的人'],
+  ['-ism', '名词后缀：…主义'], ['-ship', '名词后缀：身份或关系'], ['-age', '名词后缀：…的行为或总称'],
+  ['-ous', '形容词后缀：充满…的'], ['-ful', '形容词后缀：充满…的'], ['-less', '形容词后缀：没有…的'],
+  ['-able', '形容词后缀：能…的'], ['-ible', '形容词后缀：能…的'], ['-ive', '形容词后缀：有…性质的'],
+  ['-ary', '形容词或名词后缀'], ['-ly', '副词后缀：以…的方式'],
+  ['-ize', '动词后缀：使…'], ['-ise', '动词后缀：使…'], ['-ify', '动词后缀：使…'], ['-en', '动词后缀：使…']
+];
+
+function cjkUnique(t) {
+  const seen = {}, out = [];
+  String(t || '').replace(/[^\u4e00-\u9fff]/g, '').split('').forEach(function (c) {
+    if (STOP_CH.indexOf(c) >= 0) return;
+    if (seen[c]) return;
+    seen[c] = 1; out.push(c);
+  });
+  return out;
+}
+function cjkCommon(a, b) {
+  const set = {};
+  cjkUnique(b).forEach(function (c) { set[c] = 1; });
+  return cjkUnique(a).filter(function (c) { return set[c]; });
+}
+function affixOf(word) {
+  const w = String(word || '').toLowerCase();
+  let pre = null, suf = null;
+  AFFIX.forEach(function (a) {
+    const tok = a[0];
+    if (tok.charAt(tok.length - 1) === '-' && w.indexOf(tok.slice(0, -1)) === 0 && w.length >= tok.length + 2) {
+      if (!pre || tok.length > pre[0].length) pre = a;
+    }
+    if (tok.charAt(0) === '-' && w.length >= tok.length + 2 && w.slice(-(tok.length - 1)) === tok.slice(1)) {
+      if (!suf || tok.length > suf[0].length) suf = a;
+    }
+  });
+  const bits = [];
+  if (pre) bits.push('前缀 <b>' + pre[0] + '</b>（' + pre[1] + '）');
+  if (suf) bits.push('后缀 <b>' + suf[0] + '</b>（' + suf[1] + '）');
+  return bits;
+}
+
+/* 同义索引：中文义项片段 → 出现过它的其他单词 */
+let TOKEN_INDEX = null;
+function tokenIndex() {
+  if (TOKEN_INDEX) return TOKEN_INDEX;
+  TOKEN_INDEX = Object.create(null);
+  for (let i = 0; i < VOCAB.length; i++) {
+    const senses = VOCAB[i].senses || [];
+    for (let k = 0; k < senses.length; k++) {
+      senseText(senses[k]).split('，').forEach(function (raw) {
+        const t = raw.replace(/[的地]$/, '').trim();
+        if (t.length < 2) return;
+        const arr = TOKEN_INDEX[t] || (TOKEN_INDEX[t] = []);
+        if (arr.indexOf(i) < 0) arr.push(i);
+      });
+    }
+  }
+  return TOKEN_INDEX;
+}
+function siblingWords(id, s, limit) {
+  const idx = tokenIndex();
+  const score = Object.create(null);
+  senseText(s).split('，').forEach(function (raw) {
+    const t = raw.replace(/[的地]$/, '').trim();
+    const arr = idx[t];
+    if (!arr) return;
+    for (let k = 0; k < arr.length; k++) {
+      if (arr[k] === id) continue;
+      score[arr[k]] = (score[arr[k]] || 0) + 1;
+    }
+  });
+  return Object.keys(score)
+    .map(Number)
+    .sort(function (a, b) { return score[b] - score[a]; })
+    .slice(0, limit)
+    .map(function (j) { return VOCAB[j]; });
+}
+
+/* 判断一条义项属于哪一类，用来说明它「是个什么东西」 */
+function senseKind(parts) {
+  const pos = parts.map(function (p) { return p.p; }).filter(Boolean);
+  const txt = parts.map(function (p) { return p.t; }).join('，');
+  if (parts.length >= 2) return 'mixed';
+  if (/人$|者$|员$|家$|师$|手$|犯$/.test(txt)) return 'person';
+  if (/性$|度$|感$|力$|状态$|主义$|行为$|精神$|品质$/.test(txt)) return 'abstract';
+  if (pos.length === 1 && pos[0] === 'v.') return 'action';
+  if (pos.length === 1 && pos[0] === 'adj.') return 'quality';
+  if (pos.length === 1 && pos[0] === 'adv.') return 'manner';
+  if (pos.length === 1 && (pos[0] === 'prep.' || pos[0] === 'conj.' || pos[0] === 'pron.')) return 'gram';
+  return 'thing';
+}
+const KIND_LABEL = {
+  person: '指人', abstract: '抽象概念', action: '动作', quality: '性质／状态',
+  manner: '方式', gram: '语法词', thing: '具体事物', mixed: '多词性'
+};
+function kindChip(parts) {
+  if (parts.length < 2) return KIND_LABEL[senseKind(parts)];
+  const pos = parts.map(function (p) { return p.p; });
+  if (pos.length === 2 && pos.indexOf('n.') >= 0 && pos.indexOf('v.') >= 0) return '名动同体';
+  if (pos.length === 2 && pos.indexOf('n.') >= 0 && pos.indexOf('adj.') >= 0) return '名形同体';
+  if (pos.length === 2 && pos.indexOf('adj.') >= 0 && pos.indexOf('v.') >= 0) return '形动同体';
+  return '多词性';
+}
+
+function explainHtml(w, testedIdx) {
+  const ex = extraLogic()[w.word];
+  if (ex && ex.core && ex.s && ex.s.length === (w.senses || []).length) {
+    return chainHtml(w, ex, testedIdx);
+  }
+  if (LOGIC[w.word]) return chainHtml(w, LOGIC[w.word], testedIdx);
+  return ruleHtml(w, testedIdx);
+}
+
+function ruleHtml(w, testedIdx) {
+  const senses = (w.senses || []).slice();
+  if (!senses.length) return '';
+  const hit = {};
+  (testedIdx || []).forEach(function (i) { hit[i] = 1; });
+  const testedN = Object.keys(hit).length;
+  const n = senses.length;
+  const mk = function (i) { return ROMAN[i] || ('第' + (i + 1) + '条'); };
+  const texts = senses.map(senseText);
+
+  /* 按「有没有共用的字」把义项分组，组就是记忆的挂钩 */
+  const parent = senses.map(function (_, i) { return i; });
+  const find = function (x) { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+  const union = function (a, b) { a = find(a); b = find(b); if (a !== b) parent[b] = a; };
+  const linkCh = {};
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      const c = cjkCommon(texts[i], texts[j]);
+      if (c.length) { union(i, j); linkCh[i + '-' + j] = c.join(''); }
+    }
+  }
+  const groups = [];
+  const gid = {};
+  for (let i = 0; i < n; i++) {
+    const r = find(i);
+    if (gid[r] === undefined) { gid[r] = groups.length; groups.push([]); }
+    groups[gid[r]].push(i);
+  }
+
+  let h = '<div class="explain">';
+  h += '<div class="explain-h">✨ AI 提示<span class="sub">逐条拆开 · 分组串联 · 记忆线</span></div>';
+
+  /* 总述 */
+  let lead;
+  if (n === 1) {
+    lead = '「' + esc(w.word) + '」在词表里只有 <b>1</b> 个义项，没有别的分支，记住它就够。';
+  } else {
+    const head = '「' + esc(w.word) + '」在词表里有 <b>' + n + '</b> 个义项' +
+      (testedN >= n ? '，本题全考了' : '，本题考了其中 <b>' + testedN + '</b> 个') + '。';
+    if (groups.length === n) {
+      lead = head + '这几个义项在字面上互不相干，是并行的几条线，只能分开记。';
+    } else {
+      const gTxt = groups.map(function (g) { return g.map(mk).join('、'); }).join('；');
+      const why = function (g) {
+        if (g.length < 2) return '';
+        for (let a = 0; a < g.length; a++) {
+          for (let b = a + 1; b < g.length; b++) {
+            const c = linkCh[Math.min(g[a], g[b]) + '-' + Math.max(g[a], g[b])];
+            if (c) return '都含「' + c + '」';
+          }
+        }
+        return '';
+      };
+      const detail = groups.map(function (g) {
+        if (g.length < 2) return '';
+        const wy = why(g);
+        return g.map(mk).join('、') + (wy ? '（' + wy + '）' : '') + ' 是一条线';
+      }).filter(Boolean).join('；');
+      lead = head + '按意思可以并成 <b>' + groups.length + '</b> 组：' + gTxt + '。' + detail + '，剩下的各自独立。';
+    }
+  }
+  h += '<p class="explain-lead">' + lead + '</p>';
+
+  /* 逐条 */
+  h += '<div class="ex-list">';
+  senses.forEach(function (s, i) {
+    const parts = senseParts(s);
+    const txt = texts[i];
+    const posTxt = parts.map(function (p) { return p.p; }).filter(Boolean).join('＋');
+    const myGroup = groups[gid[find(i)]] || [i];
+    const items = [];
+
+    /* 词性结构 */
+    if (parts.length >= 2) {
+      const vp = parts.filter(function (p) { return p.p === 'v.'; })[0];
+      const np = parts.filter(function (p) { return p.p === 'n.'; })[0];
+      const ap = parts.filter(function (p) { return p.p === 'adj.'; })[0];
+      if (vp && np && vp.t === np.t) {
+        items.push('名词和动词写成一个样子（<b>' + esc(vp.t) + '</b>），背一次等于背两个词性。');
+      } else if (vp && np) {
+        items.push('「<b>' + esc(vp.t) + '</b>」（动词）和「<b>' + esc(np.t) + '</b>」（名词）共用同一个意思：' +
+          '名词指的是这个动作本身或它的结果，做题时看它在句子里当谓语还是当主语、宾语，就能分清该用哪个。');
+      } else if (vp && ap) {
+        items.push('「<b>' + esc(ap.t) + '</b>」（形容词）说的是状态，「<b>' + esc(vp.t) + '</b>」（动词）是进入这个状态的动作。');
+      } else if (np && ap) {
+        items.push('「<b>' + esc(ap.t) + '</b>」（形容词）描述性质，「<b>' + esc(np.t) + '</b>」（名词）是具备这种性质的人或东西。');
+      } else {
+        items.push('这一格把 ' + posTxt + ' 收在一起，意思相近，只是词性不同。');
+      }
+    }
+
+    /* 使用场景 / 使役 */
+    const joined = parts.map(function (p) { return p.t; }).join('');
+    const hasParen = /（/.test(joined);
+    const caus = /（使）|^使/.test(joined);
+    if (hasParen && !caus) {
+      items.push('括号限定了场合或对象：答题时先抓括号外的主干，括号里是同一意思在特定场景下的说法。');
+    }
+    if (caus) {
+      items.push('带「使」是使役用法：主语让别人或别的东西进入这种状态，不是自己这样。');
+    }
+
+    /* 和谁一组 */
+    if (n > 1) {
+      if (myGroup.length > 1) {
+        const ch = (function () {
+          for (let a = 0; a < myGroup.length; a++) {
+            for (let b = a + 1; b < myGroup.length; b++) {
+              const k = Math.min(myGroup[a], myGroup[b]) + '-' + Math.max(myGroup[a], myGroup[b]);
+              if (linkCh[k]) return linkCh[k];
+            }
+          }
+          return '';
+        })();
+        const others = myGroup.filter(function (x) { return x !== i; }).map(mk).join('、');
+        items.push('和 ' + others + ' 同组' + (ch ? '，都带「<b>' + ch + '</b>」' : '') +
+          '：字面上对得上，说明它们是一个概念的不同侧面，背的时候串成一句，别当成两个词。');
+      } else if (i > 0) {
+        items.push('自成一条：和别的义项字面上对不上，是这个词另外长出来的意思，单独记，别硬往前面套。');
+      } else {
+        items.push('这是这个词的<b>本义／最常用义</b>，后面的义项要么由它引申，要么另起一条，先把它记牢。');
+      }
+    } else if (!items.length) {
+      items.push('这个词只有一个意思：看到「' + esc(txt) + '」就要能写出 <b>' + esc(w.word) + '</b>。');
+    }
+
+    /* 近义 */
+    const sib = siblingWords(w.id, s, 2);
+    if (sib.length) {
+      items.push('四级里表达相近意思的还有 ' + sib.map(function (x) {
+        return '<b>' + esc(x.word) + '</b>';
+      }).join('、') + '，可以拎在一起记。');
+    }
+
+    h += '<div class="ex-item' + (hit[i] ? ' hit' : '') + '">';
+    h += '<div class="ex-h"><span class="no">' + (i + 1) + '</span>';
+    h += '<span class="w">' + partsHtml(parts) + '</span>';
+    h += '<span class="kind">' + kindChip(parts) + '</span></div>';
+    h += '<ul class="ex-n">' + items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    h += '</div>';
+  });
+  h += '</div>';
+
+  /* 记忆线 */
+  if (n > 1) {
+    const chain = senses.map(function (s, i) {
+      const t = senseText(s).split('，')[0];
+      return '<b>' + mk(i) + '</b> ' + esc(t);
+    }).join('<span class="arrow">→</span>');
+    h += '<div class="ex-chain"><span class="lb">记忆线</span>' + chain + '</div>';
+    const multi = groups.filter(function (g) { return g.length > 1; });
+    h += '<p class="ex-tip">用法上，先把' + mk(0) + '练到能默写；' +
+      (multi.length
+        ? '再按上面的分组，把同一组的义项串成一句话记住（' + multi.map(function (g) {
+          return '「' + g.map(mk).join('、') + ' 一组」';
+        }).join('、') + '），考场上遇到不认识的词义，先拿' + mk(0) + '去套句子，套不通再换下一条。'
+        : '其余义项各管一摊，做题时按上面的说明逐条排除，别指望一个意思能推出来。') + '</p>';
+  } else {
+    h += '<p class="ex-tip">只有一条义项，考法就是看到中文能写出 <b>' + esc(w.word) + '</b>，把它放进一个句子里记，比单背中文牢。</p>';
+  }
+
+  const aff = affixOf(w.word);
+  if (aff.length) {
+    h += '<p class="ex-tip">构词：' + esc(w.word) + ' 可以拆成 ' + aff.join('，') +
+      '。把词缀的意思和义项对一下，往往能猜出没背过的那个意思。</p>';
+  }
+
+  h += '</div>';
+  return h;
+}
+
+/* 手写版解析：核心逻辑 + 一条条往下串，中间写明「联系」 */
+function plain(t) {
+  return String(t || '')
+    .replace(/[，,、。；;·\s…\.\-（）()“”"':：]/g, '')
+    .replace(/(名词|动词|形容词|副词|介词|代词|连词|量词|助词|本义|延伸|起点|终点)/g, '');
+}
+/* 说明文字和义项原文高度重合时视为废话，不显示 */
+function samey(a, b) {
+  const x = plain(a), y = plain(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const sx = new Set(x.split('')), sy = new Set(y.split(''));
+  let hit = 0;
+  sx.forEach(function (c) { if (sy.has(c)) hit++; });
+  return (hit / Math.max(1, sx.size)) >= 0.9 && y.length <= x.length + 10;
+}
+/* 轻量富文本：先转义，再把 **重点** 变成加粗 */
+function rich(t) {
+  return esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+}
+function chainHtml(w, L, testedIdx) {
+  const senses = w.senses || [];
+  const hit = {};
+  (testedIdx || []).forEach(function (i) { hit[i] = 1; });
+
+  let h = '<div class="explain">';
+  h += '<div class="explain-h">✨ AI 提示<span class="sub">核心逻辑 · 义项串联</span></div>';
+  h += '<p class="ex-core"><b>核心逻辑：</b>' + rich(L.core) + '</p>';
+
+  h += '<div class="ex-flow">';
+  senses.forEach(function (s, i) {
+    const step = L.s[i] || {};
+    if (i > 0 && step.l) {
+      h += '<div class="ex-link"><span class="ar">联系</span><span>' + rich(step.l) + '</span></div>';
+    }
+    h += '<div class="ex-step' + (hit[i] ? ' hit' : '') + '">';
+    h += '<div class="ex-h"><span class="no">' + (i + 1) + '</span>' +
+      '<span class="w">' + partsHtml(senseParts(s)) + '</span></div>';
+    // note 如果只是把义项原文抄一遍，就不显示，免得废话
+    if (step.n && !samey(step.n, senseText(s))) h += '<p class="ex-why">' + rich(step.n) + '</p>';
+    h += '</div>';
+  });
+  h += '</div>';
+
   h += '</div>';
   return h;
 }
@@ -1321,11 +1894,9 @@ function viewResult() {
       else if (r.result === 'dunno') tag = '<span class="tag skip">不会</span>';
       else if (r.hinted) tag = '<span class="tag hint">用过提示</span>';
       h += '<div class="wrow"><div class="top"><span class="w">' + esc(w.word) + '</span>' + tag + '</div>';
-      h += '<div class="m">' + esc(w.short) + '</div>';
+      h += sensesHtml(w);
       if (r.result === 'err' && s.mode === 'dict') {
         h += '<div class="a">你的输入：<b>' + (r.input ? esc(r.input) : '（空）') + '</b></div>';
-      } else if (r.result === 'dunno' && s.mode === 'mean') {
-        h += '<div class="a">正确答案：<b>' + esc((r.correctTexts || []).join(' / ')) + '</b></div>';
       }
       h += '</div>';
     });
@@ -1362,6 +1933,13 @@ function viewNotebook() {
   h += '<div class="nb-head" style="margin-bottom:0"><div><div style="font-weight:700;font-size:18px">共 ' + all.length + ' 个生词' + (picked ? '（筛选后 ' + ids.length + ' 个）' : '') + '</div>';
   h += '<div style="color:var(--muted);font-size:13.5px">生词本只增不减，只有手动「移出」才会移除</div></div>';
   if (all.length) h += '<button class="icon-btn" data-act="clear-notebook">清空</button>';
+  h += '</div>';
+  h += '<div class="nb-ai">';
+  h += '<button class="icon-btn" data-act="export-todo">导出待解析词</button>';
+  h += '<span class="file-btn"><button class="icon-btn">导入解析包</button>' +
+    '<input type="file" accept=".json,application/json" data-act="import-logic"></span>';
+  const nEx = Object.keys(extraLogic()).length;
+  if (nEx) h += '<button class="icon-btn" data-act="clear-logic">清掉导入的解析（' + nEx + '）</button>';
   h += '</div></div>';
 
   if (!all.length) {
@@ -1369,20 +1947,21 @@ function viewNotebook() {
     return h;
   }
 
-  // 日期筛选条
+  // 日期筛选条：只放「今天」「昨天」两个快捷项，其余走日历
+  const todayK = dayKey(Date.now());
+  const _y = new Date(); _y.setDate(_y.getDate() - 1);
+  const yestK = dayKey(_y.getTime());
+  const mdLabel = function (k) { return Number(k.slice(5, 7)) + '月' + Number(k.slice(8, 10)) + '日'; };
+  const dayChip = function (key, name) {
+    const cnt = (byDay[key] || []).length;
+    return '<button class="daychip' + (picked === key ? ' on' : '') + '" data-day="' + key + '">' +
+      name + '<span class="dt">' + mdLabel(key) + '</span><b>' + cnt + '</b></button>';
+  };
   h += '<div class="daybar-wrap">';
   h += '<div class="daybar">';
-  h += '<button class="daychip' + (picked ? '' : ' on') + '" data-day="">全部 <b>' + all.length + '</b></button>';
-  days.forEach(function (d) {
-    const label = d === 'unknown' ? '更早' : dayLabel(d);
-    h += '<button class="daychip' + (picked === d ? ' on' : '') + '" data-day="' + d + '">' +
-      label + ' <b>' + byDay[d].length + '</b></button>';
-  });
-  // 通过日历选中、但当天没有词时，也补一个标签
-  if (picked && !byDay[picked]) {
-    h += '<button class="daychip on" data-day="' + picked + '">' + dayLabel(picked) + ' <b>0</b></button>';
-  }
-  const calLabel = APP.nbDay ? ('📅 ' + dayLabel(APP.nbDay)) : '📅 按日期筛选';
+  h += dayChip(todayK, '今天');
+  h += dayChip(yestK, '昨天');
+  const calLabel = APP.nbDay ? ('📅 ' + dayLabel(APP.nbDay)) : '📅 选择日期';
   h += '<button class="daychip cal-btn' + (APP.calOpen || APP.nbDay ? ' on' : '') + '" data-cal-toggle>' + calLabel + '</button>';
   h += '</div>';
   if (APP.calOpen) h += calHtml();
@@ -1400,14 +1979,69 @@ function viewNotebook() {
     const wsum = d.w + m.w;
     const added = st.nbAt ? dayLabel(dayKey(st.nbAt)) : '';
     h += '<div class="nb-item"><div class="main">';
-    h += '<div class="w">' + esc(w.word) + (wsum ? '<span class="badge">×' + wsum + '</span>' : '<span class="badge hint">提示</span>') + '</div>';
-    h += '<div class="m">' + esc(w.short) + '</div>';
+    h += '<div class="w">' + esc(w.word) +
+      (w.variant ? '<span style="font-family:inherit;font-size:13px;color:var(--muted);font-weight:600">（' + esc(w.variant) + '）</span>' : '') +
+      (wsum ? '<span class="badge">×' + wsum + '</span>' : '<span class="badge hint">提示</span>') + '</div>';
+    h += sensesHtml(w);
     h += '<div class="meta">默写 ' + d.c + '/' + d.t + ' · 词义 ' + m.c + '/' + m.t +
       '（对/考） · 错 ' + wsum + ' 次' + (added ? ' · ' + added + ' 加入' : '') + '</div>';
     h += '</div><button class="del" data-remove="' + id + '">移出</button></div>';
   });
   h += '</div>';
   return h;
+}
+
+/* ---------- 待解析导出 / 解析包导入 ---------- */
+function downloadText(text, name) {
+  const blob = new Blob([text], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+}
+
+function exportTodo() {
+  const ids = Object.keys(STATE.stats).filter(function (k) { return STATE.stats[k].nb; });
+  if (!ids.length) { toast('生词本是空的'); return; }
+  const words = ids.map(function (k) {
+    const w = VOCAB[Number(k)];
+    return { w: w.word, senses: w.senses, done: LOGIC[w.word] ? 1 : 0 };
+  });
+  const pack = {
+    _readme: '把本文件发给 AI，按 tools/logic.json 的格式补写 {单词: {core, s:[{n},{l,n}...]}}，再在生词本里「导入解析包」即可。done=1 表示已有内置解析。',
+    words: words
+  };
+  downloadText(JSON.stringify(pack, null, 1), 'cet4-todo-' + dayKey(Date.now()).replace(/-/g, '') + '.json');
+  toast('已导出 ' + words.length + ' 个词');
+}
+
+function importLogic(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function () {
+    let obj;
+    try { obj = JSON.parse(reader.result); } catch (err) { toast('文件不是合法 JSON'); return; }
+    const map = obj.logic || obj.pack || obj;
+    const nOf = {};
+    VOCAB.forEach(function (w) { nOf[w.word] = (w.senses || []).length; });
+    const extra = extraLogic();
+    let ok = 0, skip = 0;
+    Object.keys(map).forEach(function (k) {
+      const v = map[k];
+      if (k.charAt(0) === '_' || !v || !v.core || !Array.isArray(v.s)) return;
+      if (nOf[k] === undefined || nOf[k] !== v.s.length) { skip++; return; }
+      extra[k] = { core: v.core, s: v.s, v: 2 };
+      ok++;
+    });
+    saveExtra(extra);
+    toast('导入 ' + ok + ' 条' + (skip ? '，跳过 ' + skip + ' 条（条数或词名不符）' : ''));
+    render();
+  };
+  reader.readAsText(file, 'utf-8');
+  e.target.value = '';
 }
 
 /* 日期工具 */
@@ -1508,10 +2142,11 @@ function bindScreen() {
   $$('[data-start]').forEach(function (b) {
     b.addEventListener('click', function () { startSession(b.getAttribute('data-start')); });
   });
-  // 生词本：按日期筛选
+  // 生词本：按日期筛选（再点一次取消）
   $$('[data-day]').forEach(function (b) {
     b.addEventListener('click', function () {
-      APP.nbDay = b.getAttribute('data-day') || null;
+      const k = b.getAttribute('data-day') || '';
+      APP.nbDay = (k && APP.nbDay !== k) ? k : null;
       APP.calOpen = false;
       render();
     });
@@ -1623,6 +2258,13 @@ function bindScreen() {
       else if (act === 'export') exportData();
       else if (act === 'reset') confirmReset();
       else if (act === 'clear-notebook') clearNotebook();
+      else if (act === 'export-todo') exportTodo();
+      else if (act === 'clear-logic') {
+        if (!confirm('清掉所有导入的解析？内置的不会动。')) return;
+        try { localStorage.removeItem(EXTRA_KEY); } catch (e) {}
+        toast('已清掉导入的解析');
+        render();
+      }
     });
   });
   $$('[data-opt]').forEach(function (b) {
@@ -1642,6 +2284,29 @@ function bindScreen() {
   });
   const imp = $('[data-act="import"]');
   if (imp) imp.addEventListener('change', importData);
+  const impLogic = $('[data-act="import-logic"]');
+  if (impLogic) impLogic.addEventListener('change', importLogic);
+
+  // 每日一句：点一下换一条
+  $$('[data-quote]').forEach(function (box) {
+    box.addEventListener('click', function () {
+      APP.quoteOff = (APP.quoteOff || 0) + 1;
+      const q = quoteOfToday();
+      const en = box.querySelector('.cet-quote');
+      const cn = box.querySelector('.cet-quote-cn');
+      if (en) en.textContent = '“' + q[0] + '”';
+      if (cn) cn.textContent = q[1] + ' —— ' + q[2];
+    });
+  });
+
+  // 自适应：字母横线、单词大标题
+  fitSlots();
+  fitWord();
+  if (!APP._fit) {
+    APP._fit = function () { fitSlots(); fitWord(); };
+    window.addEventListener('resize', APP._fit);
+    window.addEventListener('orientationchange', APP._fit);
+  }
 }
 
 function submitFromInput() {

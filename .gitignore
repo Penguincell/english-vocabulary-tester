@@ -1,3 +1,5 @@
-﻿.edge-*/
+_work/
 __pycache__/
-final-result.png
+*.pyc
+.edge-*/
+docs/
